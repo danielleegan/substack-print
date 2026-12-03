@@ -15,7 +15,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="share-image.png">
     
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2.13">
+    <link rel="stylesheet" href="layout.css?v=2.14">
 </head>
 <body>
     <div class="container">
@@ -77,7 +78,7 @@ https://rawandferal.substack.com/p/death-duel</textarea>
                     <button type="submit">Go Analog!</button>
                     <div class="mode-select-wrapper">
                         <span class="mode-display">Change Mode</span>
-                        <select id="mode-select" name="mode" class="mode-button">
+                        <select aria-label="Newspaper background" id="mode-select" name="mode" class="mode-button">
                             <option value="normal" selected>normal</option>
                             <option value="evil">evil</option>
                             <option value="chris-best">Chris Best</option>
@@ -86,17 +87,18 @@ https://rawandferal.substack.com/p/death-duel</textarea>
                     </div>
                 </div>
             </form>
-            <div id="loading" class="hidden">Loading articles...</div>
-            <div id="error" class="error hidden"></div>
+            <div id="loading" role="status" aria-live="polite" class="hidden">Loading articles...</div>
+            <div id="error" role="alert" class="error hidden"></div>
         </div>
         
         <div id="newsletter-container" class="hidden">
             <div class="newsletter-controls">
-                <button onclick="printNewsletter();">Print/Save as PDF</button>
+                <button id="print-button" disabled>Print/Save as PDF</button>
             </div>
             <div id="mobile-front-page-label" class="mobile-only hidden">
                 <strong>Your Front Page:</strong>
             </div>
+            <div id="edition-notice" role="status"></div>
             <div id="newsletter" class="newsletter">
                 <!-- Newsletter content will be inserted here -->
             </div>
@@ -107,14 +109,14 @@ https://rawandferal.substack.com/p/death-duel</textarea>
                 <strong>Example Newsletter:</strong>
             </div>
             <div id="mobile-example-images" class="mobile-only hidden">
-                <img src="example-output/normal/front-page.jpg" alt="Example newsletter front page">
-                <img src="example-output/normal/page-2.jpg" alt="Example newsletter page 2">
-                <img src="example-output/normal/page-3.jpg" alt="Example newsletter page 3">
-                <img src="example-output/normal/page-4.jpg" alt="Example newsletter page 4">
-                <img src="example-output/normal/page-5.jpg" alt="Example newsletter page 5">
-                <img src="example-output/normal/page-6.jpg" alt="Example newsletter page 6">
-                <img src="example-output/normal/page-7.jpg" alt="Example newsletter page 7">
-                <img src="example-output/normal/page-8.jpg" alt="Example newsletter page 8">
+                <img loading="lazy" data-example-src="example-output/normal/front-page.jpg" alt="Example newsletter front page">
+                <img loading="lazy" data-example-src="example-output/normal/page-2.jpg" alt="Example newsletter page 2">
+                <img loading="lazy" data-example-src="example-output/normal/page-3.jpg" alt="Example newsletter page 3">
+                <img loading="lazy" data-example-src="example-output/normal/page-4.jpg" alt="Example newsletter page 4">
+                <img loading="lazy" data-example-src="example-output/normal/page-5.jpg" alt="Example newsletter page 5">
+                <img loading="lazy" data-example-src="example-output/normal/page-6.jpg" alt="Example newsletter page 6">
+                <img loading="lazy" data-example-src="example-output/normal/page-7.jpg" alt="Example newsletter page 7">
+                <img loading="lazy" data-example-src="example-output/normal/page-8.jpg" alt="Example newsletter page 8">
             </div>
         </div>
     </div>
@@ -122,9 +124,15 @@ https://rawandferal.substack.com/p/death-duel</textarea>
     <!-- PostHog Analytics -->
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('phc_S6nfmbtTBhahqXLUNUYwfDRFTJHBVdcEWynz5RxdOXS',{api_host:'https://us.i.posthog.com'})
+        if(location.hostname==='substackprint.com') posthog.init('phc_S6nfmbtTBhahqXLUNUYwfDRFTJHBVdcEWynz5RxdOXS',{api_host:'https://us.i.posthog.com'})
     </script>
-    <script src="script.js"></script>
+    <p id="print-pending">Your newspaper is not ready to print. Wait for generation to finish, then use Print/Save as PDF.</p>
+    <script src="vendor/purify.min.js?v=2.13"></script>
+    <script src="vendor/acorn.js?v=2.13"></script>
+    <script src="content.js?v=2.13"></script>
+    <script src="loader.js?v=2.13"></script>
+    <script src="layout.js?v=2.13"></script>
+    <script src="script.js?v=2.14"></script>
 </body>
 </html>
 

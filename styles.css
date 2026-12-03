@@ -1416,8 +1416,8 @@ header ~ p a {
     overflow-wrap: break-word;
     word-break: normal; /* Allow normal word breaking, sentences can split */
     max-width: 100%;
-    orphans: 0; /* Allow paragraphs to split freely - no minimum lines required */
-    widows: 0; /* Allow paragraphs to split freely - no minimum lines required */
+    orphans: 2; /* Allow paragraphs to split freely - no minimum lines required */
+    widows: 2; /* Allow paragraphs to split freely - no minimum lines required */
     box-sizing: border-box;
     page-break-inside: auto !important; /* Allow page breaks within paragraphs */
     break-inside: auto !important; /* Allow column breaks within paragraphs */
@@ -2197,8 +2197,8 @@ header ~ p a {
     word-break: normal; /* Allow normal word breaking, sentences can split */
     max-width: 100%;
     width: 100%;
-    orphans: 0; /* Allow paragraphs to split freely - no minimum lines required */
-    widows: 0; /* Allow paragraphs to split freely - no minimum lines required */
+    orphans: 2; /* Allow paragraphs to split freely - no minimum lines required */
+    widows: 2; /* Allow paragraphs to split freely - no minimum lines required */
     box-sizing: border-box;
     page-break-inside: auto !important; /* Allow page breaks within paragraphs */
     break-inside: auto !important; /* Allow column breaks within paragraphs */
@@ -2978,8 +2978,7 @@ header ~ p a {
 
 /* Ensure desktop is not affected by mobile styles */
 /* Use both min-width and device-width for better Safari compatibility */
-@media screen and (min-width: 769px),
-       screen and (min-device-width: 769px) {
+@media screen and (min-width: 769px) {
     /* FAQ page: desktop bottom padding (mobile has its own in max-width block) */
     .faq-page .faq-body,
     .faq-body {

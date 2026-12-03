@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Substack Print</title>
+    <!-- deploy bump -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Open Graph / Share Image -->
+    <meta property="og:image" content="share-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="share-image.png">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title-container">
+                <h1>The Substack Print</h1>
+                <img src="logo.png" alt="Substack Print Logo" class="header-logo">
+            </div>
+            <p>turn your favorite Substack into a printable newspaper</p>
+            <img src="logo.png" alt="Substack Print Logo" class="header-logo-mobile">
+            <p class="disclaimer">This isn't affiliated with Substack HQ, it was made by artist & mischief-maker raw & feral. If you like it, you can support my art with a free or paid subscription to  <a href="https://rawandferal.substack.com" target="_blank" rel="noopener noreferrer">raw & feral</a>, where I write about creative shenanigans like this! Guide to use the Substack Print <a href="https://rawandferal.substack.com/substack-print" target="_blank" rel="noopener noreferrer">here.</a></p>
+            <p class="disclaimer-faq-link">
+                <img src="icons/FAQ.png" alt="" class="disclaimer-faq-icon">
+                <a href="/faq" class="disclaimer-faq-link-a">FAQs / Help!</a>
+            </p>
+        </header>
+        
+        <div class="input-section">
+            <form id="substack-form">
+                <div class="publication-toggle" role="radiogroup" aria-label="Publication mode">
+                    <input type="radio" id="pub-mode-single" name="publication-mode" value="single" checked>
+                    <label for="pub-mode-single">One Substack</label>
+
+                    <input type="radio" id="pub-mode-multi" name="publication-mode" value="multi">
+                    <label for="pub-mode-multi">Choose Articles</label>
+                </div>
+                <p id="publication-mode-explanation" class="publication-mode-explanation" aria-live="polite">Pulls the latest three articles from one Substack publication</p>
+
+                <div id="single-publication-fields">
+                    <label for="substack-url">Enter Substack URL:</label>
+                    <input 
+                        type="text" 
+                        id="substack-url" 
+                        value="rawandferal.substack.com"
+                        placeholder="rawandferal.substack.com or https://example.substack.com"
+                        required
+                    >
+                </div>
+
+                <div id="multi-publication-fields" class="hidden">
+                    <label for="substack-urls">Enter Substack Article URLs:</label>
+                    <textarea
+                        id="substack-urls"
+                        class="url-input"
+                        placeholder="https://rawandferal.substack.com/p/post-slug&#10;https://example.substack.com/p/another-post&#10;https://another.substack.com/p/some-post"
+                    >https://rawandferal.substack.com/p/the-game-theory-of-1-margarita-night
+https://rawandferal.substack.com/p/fck-run-club-join-sit-club
+https://rawandferal.substack.com/p/death-duel</textarea>
+
+                    <label for="multi-newspaper-title">Newspaper Name:</label>
+                    <input
+                        type="text"
+                        id="multi-newspaper-title"
+                        value="The Substack Print"
+                        placeholder="My Substack Sampler"
+                    >
+                </div>
+                <div class="form-controls">
+                    <button type="submit">Go Analog!</button>
+                    <div class="mode-select-wrapper">
+                        <span class="mode-display">Change Mode</span>
+                        <select id="mode-select" name="mode" class="mode-button">
+                            <option value="normal" selected>normal</option>
+                            <option value="evil">evil</option>
+                            <option value="chris-best">Chris Best</option>
+                            <option value="chris-worst">Chris Worst</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+            <div id="loading" class="hidden">Loading articles...</div>
+            <div id="error" class="error hidden"></div>
+        </div>
+        
+        <div id="newsletter-container" class="hidden">
+            <div class="newsletter-controls">
+                <button onclick="printNewsletter();">Print/Save as PDF</button>
+            </div>
+            <div id="mobile-front-page-label" class="mobile-only hidden">
+                <strong>Your Front Page:</strong>
+            </div>
+            <div id="newsletter" class="newsletter">
+                <!-- Newsletter content will be inserted here -->
+            </div>
+            <div id="mobile-message" class="mobile-only hidden">
+                <p>FYI the newspaper generation doesn't fully work on mobile :( so I'm just showing you a preview of your front page. Open this on desktop to generate and print your newspaper, I have an example of what this looks like below!</p>
+            </div>
+            <div id="mobile-example-label" class="mobile-only hidden">
+                <strong>Example Newsletter:</strong>
+            </div>
+            <div id="mobile-example-images" class="mobile-only hidden">
+                <img src="example-output/normal/front-page.jpg" alt="Example newsletter front page">
+                <img src="example-output/normal/page-2.jpg" alt="Example newsletter page 2">
+                <img src="example-output/normal/page-3.jpg" alt="Example newsletter page 3">
+                <img src="example-output/normal/page-4.jpg" alt="Example newsletter page 4">
+                <img src="example-output/normal/page-5.jpg" alt="Example newsletter page 5">
+                <img src="example-output/normal/page-6.jpg" alt="Example newsletter page 6">
+                <img src="example-output/normal/page-7.jpg" alt="Example newsletter page 7">
+                <img src="example-output/normal/page-8.jpg" alt="Example newsletter page 8">
+            </div>
+        </div>
+    </div>
+    
+    <!-- PostHog Analytics -->
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_S6nfmbtTBhahqXLUNUYwfDRFTJHBVdcEWynz5RxdOXS',{api_host:'https://us.i.posthog.com'})
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

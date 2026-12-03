@@ -15,16 +15,7 @@ This will:
 
 ## What the Cache Does
 
-The cache file stores pre-parsed RSS feed data so that:
-- The default publication loads instantly (no RSS fetch needed)
-- Reduces load on Substack's servers
-- Works even if RSS feed is temporarily unavailable
-
-## Cache Expiration
-
-The cache is valid for 1 hour. After that, the app will:
-1. Try to use the cache (if less than 1 hour old)
-2. Fall back to fetching fresh RSS feed if cache is stale
+The app tries the live feed first. Only when the default `rawandferal.substack.com` feed cannot load does it use the saved example, showing its saved date in an explicit notice. There is no one-hour cutoff that makes the fallback disappear. Other publications do not use this example cache.
 
 ## Updating the Cache
 

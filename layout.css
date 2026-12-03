@@ -1,0 +1,80 @@
+/* One measured layout for screen and print. Later than legacy visual rules. */
+.newsletter-page { height:11in; min-height:11in; max-height:11in; flex:none; }
+.newsletter-content { width:8in; max-width:8in; min-height:0; }
+.front-page .article-columns, .front-page .article-col-left { min-height:0; }
+.front-page .article-featured { margin:0; height:100%; }
+.front-page .article-columns { height:100%; }
+.front-page .article-col-right > *, .article-section { flex-shrink:0; }
+.front-page .article-col-left, .front-page .article-col-right { overflow:visible; }
+.article-content-right, .article-snippet { flex:none; overflow:visible; display:flow-root; }
+.front-page .article-col-right > *:first-child { line-height:inherit; }
+.article-snippet .continued-block, .article-content-right .continued-block, .newspaper-column .continued-block { text-indent:0; }
+.newsletter-page.continuation-page .newsletter-content { height:10.25in !important; max-height:10.25in !important; flex:none; overflow:visible !important; }
+.article-columns-three-css { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.25in; column-count:auto !important; -webkit-column-count:auto !important; column-rule:none !important; height:10.25in !important; }
+.newspaper-column { height:10.25in; min-width:0; position:relative; display:flow-root; }
+.newspaper-column:not(:last-child)::after { content:''; position:absolute; top:0; bottom:0; right:-0.125in; border-right:1px solid #000; }
+.newspaper-column p { orphans:2; widows:2; }
+.heading-group { display:flow-root; }
+.newspaper-column > :first-child, .heading-group > :first-child { margin-top:0 !important; }
+figure { break-inside:avoid; }
+figure img { margin-bottom:4px !important; }
+figcaption { font-size:0.7em; font-style:italic; line-height:1.4; text-align:center; margin-bottom:12px; }
+.newsletter-page .article-image img, .newsletter-page .article-content-right img, .newsletter-page .article-columns-three-css img { max-height:2.5in !important; width:100% !important; object-fit:contain; }
+.newsletter-page .featured-image img { max-height:4in !important; width:100% !important; }
+.missing-image { display:block; border:1px solid #aaa; padding:8px; font-size:0.8em; font-style:italic; }
+.newsletter-page pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.newsletter-page table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:0.9em; }
+.newsletter-page th, .newsletter-page td { border:1px solid #888; padding:3px; overflow-wrap:anywhere; }
+.newsletter-page .footnote p, .newsletter-page .footnote-content p { text-indent:0; }
+.newsletter-page ol.normalized-footnotes { list-style:decimal outside !important; padding-left:1.5em !important; }
+.newsletter-page ol.normalized-footnotes > li { display:list-item !important; list-style:decimal outside !important; }
+.newsletter-page .footnote-label { white-space:nowrap; }
+#edition-notice { max-width:816px; margin:12px auto; padding:0 20px; }
+#edition-notice ul { padding-left:20px; }
+#edition-notice:empty { display:none; }
+#print-pending { display:none; }
+button:disabled { opacity:0.5; cursor:wait; }
+input:focus-visible, textarea:focus-visible, #mode-select:focus-visible, button:focus-visible { outline:2px solid #000; outline-offset:3px; }
+.publication-toggle input:focus-visible + label { outline:2px solid #000; outline-offset:2px; }
+#newsletter-container #newsletter.is-laying-out .newsletter-page { display:flex !important; }
+#newsletter.is-laying-out { transform:none !important; }
+@media screen and (max-width:768px) {
+    #newsletter:not(.is-laying-out) .newsletter-page:not(:first-child) { display:none !important; }
+    #newsletter { transform:scale(var(--mobile-preview-scale,0.4)) !important; width:8.5in !important; padding:0 !important; }
+    .mobile-only.hidden { display:none !important; }
+}
+@media print {
+    #edition-notice, .mobile-only { display:none !important; }
+    .newsletter-page, .front-page { display:flex !important; height:11in !important; min-height:11in !important; max-height:11in !important; margin:0 !important; break-after:page !important; }
+    .newsletter-page:last-child { break-after:auto !important; page-break-after:auto !important; }
+    .newsletter-page .newsletter-content { max-height:none !important; }
+    .newsletter-page.continuation-page .newsletter-content { max-height:10.25in !important; height:10.25in !important; }
+    .article-columns-three-css { column-count:auto !important; -webkit-column-count:auto !important; display:grid !important; }
+    body:not([data-generation-state="ready"]) #newsletter-container { display:none !important; }
+    body:not([data-generation-state="ready"]) #print-pending { display:block; }
+}
+
+/* A nested unordered list must not inherit its enclosing ordered list's markers. */
+#newsletter ul > li { list-style-type:disc; }
+#newsletter ol > li { list-style-type:decimal; }
+.newsletter-page li.continued-list-item { list-style-type:none !important; }
+
+@media print { #newsletter-container #newsletter .newsletter-page { display:flex !important; } }
+
+/* Pagination already chose every boundary. Legacy column-break hints must not
+   ask the print engine to fragment the measured blocks a second time. */
+#newsletter .newspaper-column *,
+#newsletter .article-content-right *,
+#newsletter .article-snippet * {
+    break-before:auto !important;
+    break-after:auto !important;
+    break-inside:auto !important;
+    page-break-before:auto !important;
+    page-break-after:auto !important;
+    page-break-inside:auto !important;
+    -webkit-column-break-before:auto !important;
+    -webkit-column-break-after:auto !important;
+    -webkit-column-break-inside:auto !important;
+    orphans:1 !important;
+    widows:1 !important;
+}

@@ -30,10 +30,10 @@ def fetch_rss_feed(url):
     """Fetch RSS feed from URL"""
     print(f'Fetching RSS feed from: {url}')
     try:
-        # Create SSL context that doesn't verify certificates (for local dev)
+        # Verify the upstream server certificate.
         ssl_context = ssl.create_default_context()
-        ssl_context.check_hostname = False
-        ssl_context.verify_mode = ssl.CERT_NONE
+        ssl_context.check_hostname = True
+        ssl_context.verify_mode = ssl.CERT_REQUIRED
         
         req = urllib.request.Request(url, headers={
             'User-Agent': 'Mozilla/5.0 (compatible; RSS-Cache-Generator/1.0)'

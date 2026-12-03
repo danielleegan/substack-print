@@ -34,10 +34,10 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 
                 # Fetch the target URL
                 try:
-                    # Create SSL context that doesn't verify certificates (for local dev)
+                    # Verify the upstream server certificate.
                     ssl_context = ssl.create_default_context()
-                    ssl_context.check_hostname = False
-                    ssl_context.verify_mode = ssl.CERT_NONE
+                    ssl_context.check_hostname = True
+                    ssl_context.verify_mode = ssl.CERT_REQUIRED
                     
                     # Create request with user agent
                     req = Request(target_url, headers={
@@ -78,7 +78,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
         pass
 
 def run(port=8001):
-    server_address = ('', port)
+    server_address = ('127.0.0.1', port)
     httpd = HTTPServer(server_address, ProxyHandler)
     print(f"Proxy server running on http://localhost:{port}")
     print("Press Ctrl+C to stop")
