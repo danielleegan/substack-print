@@ -243,7 +243,7 @@
             for(const col of grid.children){
                 const before=queue[0];fill(col,queue);
                 if(before && queue[0]===before && !col.children.length){
-                    throw new Error('A block is too large to fit a newspaper column. Please report the article URL so its formatting can be supported.');
+                    throw new Error('A block is too large to fit a newspaper column.');
                 }
             }
             const number=document.createElement('div');number.className='page-number';number.textContent='Page '+(pages.length+2);page.append(number);pages.push(page);
@@ -261,7 +261,7 @@
                 for(const r of textRects(node))if(r.bottom>bounds.bottom+1 || r.right>bounds.right+1 || r.left<bounds.left-1){invalid=true;break;}
             }
         }
-        if(invalid)throw new Error('The newspaper could not fit all content safely. Try fewer articles, or report the article URL.');
+        if(invalid)throw new Error('The newspaper could not fit all content safely. Try fewer articles.');
     }
     async function paginate(root,mode,signal) {
         root.classList.add('is-laying-out');
@@ -279,7 +279,7 @@
                 if(title)section.querySelector('.article-continued').textContent='See Page '+([...root.querySelectorAll('.newsletter-page')].indexOf(title.closest('.newsletter-page'))+1);
             }
             const actual=canonical((root.querySelector('.article-content-right')?.textContent || '')+[...root.querySelectorAll('.newspaper-column')].map(c=>c.textContent).join(''));
-            if(actual!==expected || imageSources('.article-content-right img,.newspaper-column img')!==expectedImages)throw new Error('The newspaper content check failed. Please report this article URL.');
+            if(actual!==expected || imageSources('.article-content-right img,.newspaper-column img')!==expectedImages)throw new Error('The newspaper content check failed.');
             validate(root);return {pages:root.querySelectorAll('.newsletter-page').length,missingImages:missing};
         }finally{root.classList.remove('is-laying-out');}
     }

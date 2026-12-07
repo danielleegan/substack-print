@@ -395,7 +395,12 @@ function setState(state,message='') {
     document.getElementById('print-button').disabled=state!=='ready';
     document.getElementById('newsletter').setAttribute('aria-busy',String(state==='loading'));
 }
-function showError(message) {const el=document.getElementById('error');el.textContent=message;el.classList.remove('hidden');}
+function showError(message) {
+    const el=document.getElementById('error');
+    el.textContent=message+' You can retry, or check the ';
+    const help=document.createElement('a');help.href='/faq';help.textContent='FAQs / Help';
+    el.append(help,document.createTextNode('.'));el.classList.remove('hidden');
+}
 function logSubmission(input,mode) {
     if(location.hostname!=='substackprint.com')return;
     const urls=String(input).split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>{try{const u=new URL(NewsLoad.normalizeURL(s));return u.origin+u.pathname;}catch{return null;}}).filter(Boolean);
@@ -439,7 +444,7 @@ async function generateEdition(submission) {
     } catch(error) {
         if(id!==generation || controller.signal.aborted)return;
         document.getElementById('newsletter-container').classList.add('hidden');setState('error');updateMobileElements();
-        showError((error.message || 'The newspaper could not be generated.')+' You can retry, or email the article URL to bugs@substackprint.com.');
+        showError(error.message || 'The newspaper could not be generated.');
         track('newsletter_error',{error_message:error.message,url:submission.mode==='multi'?'choose-articles':submission.input,stage:error.stage || 'layout',status:error.status,version:2});
     }
 }

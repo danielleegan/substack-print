@@ -54,8 +54,12 @@ test('mode switches preserve deployed autoload, field visibility, clearing and r
  };
  assert.deepEqual(await run(false),await run(true));
 });
-test('FAQ and article-test pages remain byte-for-byte identical to their original source',()=>{
- for(const file of ['faq/index.html','article-test.html','article-test.js'])assert.equal(fs.readFileSync(file,'utf8'),fs.readFileSync(baseline+file,'utf8'),file);
+test('FAQ retains original source except the user-requested Safari answer; article-test pages are unchanged',()=>{
+ for(const file of ['article-test.html','article-test.js'])assert.equal(fs.readFileSync(file,'utf8'),fs.readFileSync(baseline+file,'utf8'),file);
+ const expected=fs.readFileSync(baseline+'faq/index.html','utf8')
+  .replace('My newspaper works on the web, but when I try to print/save, the output gets messed up. What gives?', 'My newspaper looks good on the web, but when I try to print/save, the print preview looks messed up. What gives?')
+  .replace('<p>If you’re using Safari, make sure that the option to “print headers and footers” is NOT checked. If that still doesn’t work, switch to Chrome. Unfortunately Safari overrides print settings sometimes, there isn’t anything I can do about it :(</p>', '<p>If you’re using Safari, make sure that the option to “print headers and footers” is NOT checked.<br>If the output appears shifted up, this is a known problem with Safari\'s print preview. It should actually print fine, try saving as a PDF first, then you can verify the PDF looks fine and print from there.<br>If that still doesn’t work, switch to Chrome.</p>');
+ assert.equal(fs.readFileSync('faq/index.html','utf8'),expected);
 });
 test('headline fitting retains the deployed algorithm',()=>{
  const compact=s=>s.replace(/\s+/g,' ').trim();
