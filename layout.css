@@ -49,7 +49,13 @@ input:focus-visible, textarea:focus-visible, #mode-select:focus-visible, button:
     .newsletter-page:last-child { break-after:auto !important; page-break-after:auto !important; }
     .newsletter-page .newsletter-content { max-height:none !important; }
     .newsletter-page.continuation-page .newsletter-content { max-height:10.25in !important; height:10.25in !important; }
-    .article-columns-three-css { column-count:auto !important; -webkit-column-count:auto !important; display:grid !important; }
+    /* Columns are already paginated. Safari's print grid can shift images down
+       and clip following content; place the same fixed-size columns explicitly. */
+    .article-columns-three-css { column-count:auto !important; -webkit-column-count:auto !important; display:block !important; position:relative; }
+    .newspaper-column { position:absolute; top:0; width:2.5in; }
+    .newspaper-column:nth-child(1) { left:0; }
+    .newspaper-column:nth-child(2) { left:2.75in; }
+    .newspaper-column:nth-child(3) { left:5.5in; }
     body:not([data-generation-state="ready"]) #newsletter-container { display:none !important; }
     body:not([data-generation-state="ready"]) #print-pending { display:block; }
 }
